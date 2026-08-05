@@ -1,0 +1,38 @@
+# STomic_101 全流程默认参数（可在运行时以 --config 覆盖）
+seed: 42
+
+data:
+  sample_id: "V1_Mouse_Brain_Sagittal_Posterior"
+  base_url: "https://cf.10xgenomics.com/samples/spatial-exp/1.1.0"
+  cache_dir: "data/raw"
+  include_hires_tiff: false
+  download_retries: 3
+
+qc:
+  min_counts: 500        # 单 spot 最小 UMI 总数
+  min_genes: 200         # 单 spot 最小基因数
+  max_pct_mt: 20.0       # 线粒体占比上限（%）
+  min_cells_per_gene: 3  # 基因至少在多少个 spot 中表达
+
+normalize:
+  target_sum: null       # null = 使用 median total counts（scanpy 默认）
+  n_top_genes: 2000      # HVG 数量
+
+cluster:
+  n_pcs: 30
+  n_neighbors: 15
+  leiden_resolution: 0.5
+
+domains:
+  radius: null            # null = 使用 squidpy n_neighs=6 最近邻模式（Visium 像素坐标下更稳健）
+  leiden_resolution: 1.0  # 空间域聚类分辨率
+
+svg:
+  n_top: 20              # 报告展示的 top SVG 数量
+  moran_alpha: 0.05      # Moran's I 显著性阈值
+  n_perms: 100           # 置换检验次数（学习场景默认 100，1000 过慢）
+  max_genes: 2000        # 参与 Moran's I 的基因数上限（按表达丰度取 top）
+
+report:
+  out_dir: "docs/reports"
+  results_dir: "results"

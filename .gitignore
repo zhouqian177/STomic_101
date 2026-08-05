@@ -1,0 +1,26 @@
+# ---- data & results (reproducible: re-download / re-run) ----
+data/
+results/
+*.h5ad
+*.h5
+*.png
+*.csv.gz
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+.venv/
+
+# ---- env / ide ----
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# ---- logs ----
+*.log
