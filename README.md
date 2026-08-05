@@ -46,6 +46,19 @@ conda run -n stomics stomics run-all --config config/default.yaml
 → marker 注释(annotation) → 空间可视化 → 空间域识别(domains) → 空间可变基因(svg) → 报告(report)
 ```
 
+**二期进阶功能**：
+
+| 模块 | 功能 | 工具 | 报告 |
+| --- | --- | --- | --- |
+| `comm.py` | 细胞通讯 | LIANA + squidpy ligrec | `docs/reports/08_communication_report.md` |
+| `integrate.py` | 多切片整合 | PASTE（POT FGW） | `docs/reports/09_integration_report.md` |
+| `deconv.py` | 空间反卷积 | cell2location | `docs/reports/10_deconvolution_report.md` |
+
+```
+# 二期实践（通讯/整合/反卷积）
+conda run -n stomics python workflows/run_phase2.py
+```
+
 每个模块都有对应报告（见 `docs/reports/`），包含方法、参数、结果图表、工具版本与测试记录。
 
 ## 环境要求

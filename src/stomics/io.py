@@ -50,7 +50,11 @@ def download_file(url: str, dest: Path, retries: int = 3, timeout: int = 120) ->
     for attempt in range(1, retries + 1):
         try:
             print(f"[io] 下载 {url} -> {dest}（第 {attempt}/{retries} 次尝试）")
-            urllib.request.urlretrieve(url, dest)  # noqa: S310 —— 仅访问白名单域名
+            # 10x 直链要求浏览器 UA（urllib 默认 UA 会返回 403）
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+                data = resp.read()
+            dest.write_bytes(data)
             if dest.stat().st_size == 0:
                 raise DownloadError(f"下载文件为空: {url}")
             return dest

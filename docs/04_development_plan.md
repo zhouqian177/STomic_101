@@ -132,10 +132,15 @@ dependencies:
 
 ---
 
-## 6. 二期进阶路线（不在本期范围）
+## 6. 二期进阶路线（已实施，2026-08-05）
 
-- LIANA 细胞通讯（+ squidpy.lr 对照）
-- cell2location / Tangram 反卷积（需 scRNA-seq 参考）
-- BANKSY / GraphST / STAGATE 深度学习空间域
-- PASTE 多切片整合
-- Stereo-seq + SAW 国产平台专题（路线 C）
+| 二期规划项 | 状态 | 交付物 |
+| --- | --- | --- |
+| LIANA 细胞通讯（+ squidpy.lr 对照） | ✅ 完成 | `src/stomics/comm.py` + tests + 报告 08 |
+| cell2location 反卷积（+ Tangram 对照） | ✅ 完成（Tangram 待做） | `src/stomics/deconv.py` + tests + 报告 10 |
+| BANKSY / GraphST 深度学习空间域 | ⏳ 待做 | 列入三期 |
+| PASTE 多切片整合 | ✅ 完成 | `src/stomics/integrate.py` + tests + 报告 09 |
+| Stereo-seq + SAW 国产平台专题（路线 C） | ⏳ 待做 | 需华大数据/授权，列入三期 |
+
+二期实践：`workflows/run_phase2.py`（通讯 6,671 交互 / 双切片整合 5,481 spots / 反卷积 2,996 spots×5 类型），
+二期总结见 `docs/reports/11_phase2_summary.md`。
