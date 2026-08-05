@@ -52,11 +52,21 @@ conda run -n stomics stomics run-all --config config/default.yaml
 | --- | --- | --- | --- |
 | `comm.py` | 细胞通讯 | LIANA + squidpy ligrec | `docs/reports/08_communication_report.md` |
 | `integrate.py` | 多切片整合 | PASTE（POT FGW） | `docs/reports/09_integration_report.md` |
-| `deconv.py` | 空间反卷积 | cell2location | `docs/reports/10_deconvolution_report.md` |
+| `deconv.py` | 空间反卷积 | cell2location + Tangram | `docs/reports/10_deconvolution_report.md` |
+
+**三期进阶功能**：
+
+| 模块 | 功能 | 工具 | 报告 |
+| --- | --- | --- | --- |
+| `advanced_domains.py` | 空间域进阶（对比一期） | GraphST（图对比学习） | `docs/reports/12_spatial_domains_report.md` |
+| `deconv.run_tangram` | 反卷积对照 | Tangram（映射法） | `docs/reports/13_deconv_comparison_report.md` |
+| `comm.run_liana` | 通讯补充（mouse 资源） | LIANA mouseconsensus | `docs/reports/14_liana_mouse_report.md` |
 
 ```
 # 二期实践（通讯/整合/反卷积）
 conda run -n stomics python workflows/run_phase2.py
+# 三期实践（GraphST 空间域 / Tangram 对照）
+conda run -n stomics python workflows/run_phase3.py
 ```
 
 每个模块都有对应报告（见 `docs/reports/`），包含方法、参数、结果图表、工具版本与测试记录。

@@ -143,6 +143,90 @@ def run_deconvolution(
     return adata
 
 
+def run_tangram(
+    adata_sp: AnnData,
+    adata_sc: AnnData,
+    cell_type_key: str = "cell_type",
+    num_epochs: int = 100,
+    device: str = "cpu",
+) -> tuple[AnnData, AnnData]:
+    """Tangram 细胞→空间映射 + spot 细胞类型比例估计（cell2location 的对照方法）。
+
+    Tangram 将 scRNA-seq 细胞映射到空间坐标（`map_cells_to_space`），
+    本实现再把每个映射细胞分配到最近的 spot，统计每个 spot 的细胞类型比例
+    （输出形式与 cell2location 一致：spot × 细胞类型 丰度矩阵）。
+
+    注：tangram 1.0.4 内置的 `deconvolve_cell_annotations` 依赖组织图像特征
+    （squidpy `calculate_image_features` + 细胞分割），无图像场景不可用；
+    本实现用「最近 spot 分配」替代，保留 Tangram 映射核心。
+
+    Parameters
+    ----------
+    adata_sp : AnnData
+        空间数据（原始计数 + obsm["spatial"]）。
+    adata_sc : AnnData
+        scRNA-seq 参考（原始计数 + cell_type_key 列）。
+    cell_type_key : str
+        细胞类型列名。
+    num_epochs : int
+        Tangram 映射训练轮数。
+    device : str
+        训练设备（"cpu"/"cuda"）。
+
+    Returns
+    -------
+    (adata_sp_deconv, ad_map) : tuple[AnnData, AnnData]
+        - 反卷积后的空间数据（obsm["cell_abundance_tangram"]、obs["prop_<类型>"]）
+        - 映射后的 scRNA（obsm["spatial"] 为每个细胞的映射坐标）
+    """
+    import tangram as tg
+
+    if cell_type_key not in adata_sc.obs.columns:
+        raise ValueError(f"scRNA 参考数据缺少 {cell_type_key!r} 列")
+    common = list(adata_sc.var_names.intersection(adata_sp.var_names))
+    if len(common) < 50:
+        raise ValueError(f"共同基因过少（{len(common)}），无法进行映射")
+
+    sc_use = adata_sc[:, common].copy()
+    sp_use = adata_sp[:, common].copy()
+    sp_use.obsm["spatial"] = adata_sp.obsm["spatial"]
+
+    # 1) 共同基因预处理 + 2) Tangram 映射训练
+    tg.pp_adatas(sc_use, sp_use, genes=list(sc_use.var_names))
+    ad_map = tg.map_cells_to_space(
+        sc_use,
+        sp_use,
+        mode="clusters",
+        cluster_label=cell_type_key,
+        device=device,
+        num_epochs=num_epochs,
+    )
+
+    # 3) 最近 spot 分配：tangram 1.0.4 的 adata_map.X 为 cell × spot 映射矩阵，
+    #    每个细胞分配到映射概率最高的 spot，统计 spot 细胞类型计数 → 比例
+    cell_types = sorted(adata_sc.obs[cell_type_key].unique().tolist())
+    ct_index = {ct: i for i, ct in enumerate(cell_types)}
+    mapping_matrix = np.asarray(ad_map.X)  # (n_cells, n_spots)
+    spot_coords = np.asarray(sp_use.obsm["spatial"])
+    # 加权坐标（供返回）：每个细胞的映射坐标 = 映射权重 × spot 坐标
+    ad_map.obsm["spatial"] = mapping_matrix @ spot_coords
+    nearest = mapping_matrix.argmax(axis=1)
+    counts = np.zeros((sp_use.n_obs, len(cell_types)), dtype=np.float32)
+    labels = ad_map.obs[cell_type_key].astype(str).to_numpy()
+    for cell_idx, spot_idx in enumerate(nearest):
+        counts[spot_idx, ct_index[labels[cell_idx]]] += 1
+    # 归一化比例（处理无细胞分配的 spot：行和为 0 时保持 0，避免 NaN）
+    row_sum = counts.sum(axis=1, keepdims=True)
+    abundance = np.divide(
+        counts, row_sum, out=np.zeros_like(counts, dtype=np.float32), where=row_sum > 0
+    )
+    sp_use.obsm["cell_abundance_tangram"] = abundance
+    for i, ct in enumerate(cell_types):
+        sp_use.obs[f"prop_{ct}"] = abundance[:, i]
+    sp_use.uns["deconv_cell_types_tangram"] = cell_types
+    return sp_use, ad_map
+
+
 def deconv_summary(adata: AnnData) -> dict[str, object]:
     """返回反卷积摘要（用于报告）。"""
     if "cell_abundance" not in adata.obsm:

@@ -144,3 +144,15 @@ dependencies:
 
 二期实践：`workflows/run_phase2.py`（通讯 6,671 交互 / 双切片整合 5,481 spots / 反卷积 2,996 spots×5 类型），
 二期总结见 `docs/reports/11_phase2_summary.md`。
+
+## 7. 三期进阶路线（已实施，2026-08-05）
+
+| 三期规划项 | 状态 | 交付物 |
+| --- | --- | --- |
+| GraphST 空间域（对比一期 Leiden） | ✅ 完成 | `src/stomics/advanced_domains.py` + tests + 报告 12 |
+| Tangram 反卷积对照 | ✅ 完成 | `deconv.run_tangram` + tests + 报告 13 |
+| LIANA mouse 资源重跑 | ✅ 完成 | `resource_name="mouseconsensus"`（13,065 交互）+ 报告 14 |
+| Stereo-seq + SAW 国产平台专题（路线 C） | 📋 调研完成 | 调研文档见报告 15 第 5 节（实践列入四期） |
+
+三期实践：`workflows/run_phase3.py`（GraphST 10 域 ARI=0.25 / Tangram 2.9s / LIANA 13,065 交互），
+三期总结见 `docs/reports/15_phase3_summary.md`。

@@ -41,7 +41,10 @@ def run_liana(
     groupby : str
         细胞类型所在的 obs 列名。
     resource_name : str
-        OmniPath 配受体数据库名（默认 consensus；首次运行需联网下载数据库）。
+        OmniPath 配受体数据库名。**注意物种匹配**：默认 `consensus` 为人类基因
+        符号资源，小鼠数据必须使用 `mouseconsensus`（OmniPath 小鼠资源），
+        否则基因匹配率过低会直接报错（详见 docs/reports/08_communication_report.md）。
+        首次运行需联网下载数据库。
     expr_prop : float
         配体/受体在源/靶细胞群中的最小表达比例阈值。
     min_cells : int
