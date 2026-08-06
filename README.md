@@ -78,6 +78,14 @@ conda run -n stomics stomics run-all --config config/default.yaml
 | `deconv`（升级对比） | 扩大参考重跑 Tangram + Spearman | tangram + compare_deconv | `docs/reports/21_deconv_compare_report.md` |
 | `integrate`（3D） | 多切片 3D 重建可视化 | PASTE + Matplotlib 3D | `docs/reports/22_3d_reconstruction_report.md` |
 
+**六期进阶功能**：
+
+| 模块 | 功能 | 工具 | 报告 |
+| --- | --- | --- | --- |
+| 空间通讯（替代分析） | bivariate 生态限制定论 + 邻域富集 | squidpy nhood_enrichment | `docs/reports/24_spatial_comm_report.md` |
+| 反卷积对比定稿 | 各期对比汇总 + 真实参考评估 | compare_deconv | `docs/reports/25_deconv_compare_report.md` |
+| 3D 表面重建 | marching cubes 表面提取 | scikit-image | `docs/reports/26_3d_surface_report.md` |
+
 ```
 # 二期实践（通讯/整合/反卷积）
 conda run -n stomics python workflows/run_phase2.py

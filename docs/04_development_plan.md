@@ -179,3 +179,14 @@ dependencies:
 | 依赖/数据评估 | 📋 已记录（STAGATE/stereopy 安装失败、第三切片 403） | 报告 23 第 2 节 |
 
 五期总结见 `docs/reports/23_phase5_summary.md`。
+
+## 10. 六期进阶路线（已实施，2026-08-06）
+
+| 六期规划项 | 状态 | 交付物 |
+| --- | --- | --- |
+| LIANA bivariate 定论 + 空间通讯替代 | ✅ 完成（liana 1.8.1 最新版确认；squidpy nhood_enrichment 替代分析） | `results/phase6_nhood_enrichment.csv` + 报告 24 |
+| 反卷积对比定稿 | ✅ 完成（真实参考 403 确认，各期对比汇总） | `results/phase6/deconv_compare_final.json` + 报告 25 |
+| 3D 表面重建 | ✅ 完成（marching cubes：3,414 顶点/6,217 面；PASTE2 参数要求确认） | `results/phase6/3d_surface_reconstruction.png` + 报告 26 |
+| 依赖/数据评估 | 📋 已记录（STAGATE 确认不可装、10x 直链 403、磁盘 16T 充足） | 报告 27 第 2 节 |
+
+六期总结见 `docs/reports/27_phase6_summary.md`。
