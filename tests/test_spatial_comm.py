@@ -27,6 +27,9 @@ def test_run_spatial_liana(adata_small: AnnData, monkeypatch):
 
     def fake_bivariate(mdata, **kwargs):
         calls.append("bivariate")
+        # 验证 x_mod/y_mod 视图配置被正确传入
+        assert kwargs.get("x_mod") == "intra"
+        assert kwargs.get("y_mod") == "extra"
         return fake_mdata
 
     import liana.mt as mt

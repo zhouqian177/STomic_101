@@ -168,3 +168,14 @@ dependencies:
 
 四期实践：`workflows/run_phase4.py`（空间通讯局限记录 / 反卷积对比 r=0.019 / 空间域对比 ARI=0.25），
 四期总结见 `docs/reports/19_phase4_summary.md`。
+
+## 9. 五期进阶路线（已实施，2026-08-06）
+
+| 五期规划项 | 状态 | 交付物 |
+| --- | --- | --- |
+| LIANA 空间通讯视图配置修复 | ✅ 完成（x_mod/y_mod=intra/extra，Top 交互可视化） | `spatial_comm.py` 更新 + 报告 20 |
+| 反卷积对比升级 | ✅ 完成（1,200 细胞参考，非稀疏，Spearman r=0.0066） | `results/phase5/deconv_compare_upgraded.json` + 报告 21 |
+| 3D 重建可视化 | ✅ 完成（双切片 3D 层叠图） | `results/phase5/3d_reconstruction.png` + 报告 22 |
+| 依赖/数据评估 | 📋 已记录（STAGATE/stereopy 安装失败、第三切片 403） | 报告 23 第 2 节 |
+
+五期总结见 `docs/reports/23_phase5_summary.md`。

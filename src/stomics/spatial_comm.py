@@ -59,10 +59,17 @@ def run_spatial_liana(
         from squidpy import gr
 
         gr.spatial_neighbors(adata, coord_type="generic", n_neighs=6)
-    # 组装 Misty 空间数据（配受体视图，基于 OmniPath 资源）→ 空间双变量分析
+    # 组装 Misty 空间数据（配受体视图，基于 OmniPath 资源）→ 空间双变量分析。
+    # lrMistyData 构建的视图名为 intra（受体视图）/ extra（配体视图），
+    # bivariate 需通过 x_mod/y_mod 指定参与空间双变量分析的视图（Misty 要求）。
     mdata = mt.sp.lrMistyData(adata, resource_name=resource_name)
     mdata = mt.sp.bivariate(
-        mdata, connectivity_key=connectivity_key, n_perms=n_perms, seed=seed
+        mdata,
+        connectivity_key=connectivity_key,
+        n_perms=n_perms,
+        seed=seed,
+        x_mod="intra",
+        y_mod="extra",
     )
     adata.uns[key_added] = {"mdata": mdata}
     return adata
