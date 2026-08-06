@@ -156,3 +156,15 @@ dependencies:
 
 三期实践：`workflows/run_phase3.py`（GraphST 10 域 ARI=0.25 / Tangram 2.9s / LIANA 13,065 交互），
 三期总结见 `docs/reports/15_phase3_summary.md`。
+
+## 8. 四期进阶路线（已实施，2026-08-06）
+
+| 四期规划项 | 状态 | 交付物 |
+| --- | --- | --- |
+| LIANA 空间模式通讯 | ✅ 模块完成（真实 bivariate 需视图配置，已记录） | `src/stomics/spatial_comm.py` + tests + 报告 16 |
+| 反卷积定量对比（Spearman） | ✅ 完成 | `deconv.compare_deconv` + tests + 报告 17 |
+| 多方法空间域对比（ARI+NMI） | ✅ 完成（STAGATE 无法安装，三方法替代） | `advanced_domains.compare_domains_matrix` + tests + 报告 18 |
+| 依赖评估（STAGATE/stereopy） | 📋 已记录（均无法安装，构建失败） | 报告 19 第 2 节 |
+
+四期实践：`workflows/run_phase4.py`（空间通讯局限记录 / 反卷积对比 r=0.019 / 空间域对比 ARI=0.25），
+四期总结见 `docs/reports/19_phase4_summary.md`。

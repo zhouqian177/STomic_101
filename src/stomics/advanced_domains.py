@@ -14,7 +14,7 @@ contrastive learning）基于图自监督对比学习，将基因表达与空间
 from __future__ import annotations
 
 from anndata import AnnData
-from sklearn.metrics import adjusted_rand_score
+from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
 
 def run_graphst(
@@ -106,6 +106,59 @@ def compare_domains(
         "n_method_domains": int(adata.obs[method_key].nunique()),
         "n_spots": int(adata.n_obs),
     }
+
+
+def compare_domains_matrix(
+    adata: AnnData,
+    keys: list[str] | None = None,
+) -> dict[str, object]:
+    """多方法空间域/聚类分区对比矩阵（ARI + NMI）。
+
+    对 obs 中的多个分区列（如一期空间域 spatial_domains、GraphST 域
+    graphst_domains、表达聚类 leiden 等）两两计算：
+    - ARI（调整兰德指数，sklearn）
+    - NMI（归一化互信息，sklearn）
+
+    用于多方法对比（四期：因 STAGATE 无法通过 pip/GitHub 安装，
+    以「一期空间邻接 Leiden / GraphST / 表达聚类 Leiden」三方法对比替代，
+    STAGATE 对比列入待装清单）。
+
+    Parameters
+    ----------
+    adata : AnnData
+        含多个分区列的 AnnData。
+    keys : list[str] | None
+        参与对比的分区列；None 时自动选取 obs 中的常见分区列
+        （leiden / spatial_domains / graphst_domains）。
+
+    Returns
+    -------
+    dict
+        keys、每对分区的 ARI/NMI 表。
+    """
+    candidates = [
+        k for k in ("leiden", "spatial_domains", "graphst_domains") if k in adata.obs
+    ]
+    if keys is None:
+        keys = candidates
+    keys = [k for k in keys if k in adata.obs]
+    if len(keys) < 2:
+        raise ValueError(f"需要至少两个分区列参与对比，当前可用：{keys}")
+
+    pairs: list[dict[str, object]] = []
+    for i in range(len(keys)):
+        for j in range(i + 1, len(keys)):
+            a = adata.obs[keys[i]].astype(str)
+            b = adata.obs[keys[j]].astype(str)
+            pairs.append(
+                {
+                    "method_a": keys[i],
+                    "method_b": keys[j],
+                    "ari": round(float(adjusted_rand_score(a, b)), 4),
+                    "nmi": round(float(normalized_mutual_info_score(a, b)), 4),
+                }
+            )
+    return {"keys": keys, "pairs": pairs}
 
 
 def domains_comparison_summary(adata: AnnData) -> dict[str, object]:

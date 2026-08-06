@@ -62,11 +62,21 @@ conda run -n stomics stomics run-all --config config/default.yaml
 | `deconv.run_tangram` | 反卷积对照 | Tangram（映射法） | `docs/reports/13_deconv_comparison_report.md` |
 | `comm.run_liana` | 通讯补充（mouse 资源） | LIANA mouseconsensus | `docs/reports/14_liana_mouse_report.md` |
 
+**四期进阶功能**：
+
+| 模块 | 功能 | 工具 | 报告 |
+| --- | --- | --- | --- |
+| `spatial_comm.py` | 空间模式通讯 | LIANA `liana.mt.sp`（Misty 空间建模） | `docs/reports/16_spatial_comm_report.md` |
+| `deconv.compare_deconv` | 反卷积定量对比 | Spearman 相关 | `docs/reports/17_deconv_compare_report.md` |
+| `advanced_domains.compare_domains_matrix` | 多方法空间域对比 | ARI + NMI 矩阵 | `docs/reports/18_domains_matrix_report.md` |
+
 ```
 # 二期实践（通讯/整合/反卷积）
 conda run -n stomics python workflows/run_phase2.py
 # 三期实践（GraphST 空间域 / Tangram 对照）
 conda run -n stomics python workflows/run_phase3.py
+# 四期实践（空间通讯 / 反卷积对比 / 空间域对比）
+conda run -n stomics python workflows/run_phase4.py
 ```
 
 每个模块都有对应报告（见 `docs/reports/`），包含方法、参数、结果图表、工具版本与测试记录。

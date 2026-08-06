@@ -227,6 +227,54 @@ def run_tangram(
     return sp_use, ad_map
 
 
+def compare_deconv(
+    adata: AnnData,
+    key_a: str = "cell_abundance",
+    key_b: str = "cell_abundance_tangram",
+) -> dict[str, object]:
+    """对比两种反卷积方法（如 cell2location vs Tangram）的丰度一致性。
+
+    对两个丰度矩阵（spot × 细胞类型）的**对应列**计算 Spearman 秩相关
+    （`scipy.stats.spearmanr`），衡量两种方法在每个细胞类型上的
+    空间丰度模式是否一致（正相关越高越一致）。
+
+    Parameters
+    ----------
+    adata : AnnData
+        同时含两种反卷积结果（obsm[key_a] 与 obsm[key_b]）的空间数据。
+    key_a / key_b : str
+        两种方法的丰度矩阵键（如 cell2location 的 "cell_abundance"、
+        Tangram 的 "cell_abundance_tangram"）。
+
+    Returns
+    -------
+    dict
+        per_type：每种类型的 Spearman r 与 p 值；mean_spearman_r：整体平均。
+    """
+    from scipy.stats import spearmanr
+
+    if key_a not in adata.obsm or key_b not in adata.obsm:
+        raise ValueError(f"obsm 中缺少 {key_a!r} 或 {key_b!r}（请先运行对应反卷积）")
+    a = np.asarray(adata.obsm[key_a])
+    b = np.asarray(adata.obsm[key_b])
+    if a.shape != b.shape:
+        raise ValueError(f"两个丰度矩阵形状不一致：{a.shape} vs {b.shape}")
+    per_type: dict[str, object] = {}
+    for i in range(a.shape[1]):
+        r, p = spearmanr(a[:, i], b[:, i])
+        per_type[f"type{i}"] = {
+            "spearman_r": round(float(r), 4),
+            "p_value": round(float(p), 4),
+        }
+    mean_r = float(np.mean([v["spearman_r"] for v in per_type.values()]))
+    return {
+        "n_types": int(a.shape[1]),
+        "n_spots": int(a.shape[0]),
+        "per_type": per_type,
+        "mean_spearman_r": round(mean_r, 4),
+    }
+
+
 def deconv_summary(adata: AnnData) -> dict[str, object]:
     """返回反卷积摘要（用于报告）。"""
     if "cell_abundance" not in adata.obsm:
